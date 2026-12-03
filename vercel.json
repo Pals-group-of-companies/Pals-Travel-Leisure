@@ -2,8 +2,20 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/erp/api/:path*",
-      "destination": "https://palsgroup.frappe.cloud/api/:path*"
+      "source": "/erp/api/method/pals_website.api.:fn",
+      "destination": "https://palsgroup.frappe.cloud/api/method/pals_website.api.:fn"
+    },
+    {
+      "source": "/erp/api/method/login",
+      "destination": "https://palsgroup.frappe.cloud/api/method/login"
+    },
+    {
+      "source": "/erp/api/method/logout",
+      "destination": "https://palsgroup.frappe.cloud/api/method/logout"
+    },
+    {
+      "source": "/erp/api/method/upload_file",
+      "destination": "https://palsgroup.frappe.cloud/api/method/upload_file"
     },
     {
       "source": "/erp/files/:path*",
@@ -55,6 +67,19 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/erp/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

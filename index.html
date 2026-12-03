@@ -1353,6 +1353,42 @@ body.langload #app{opacity:.55;transition:opacity .2s}
 .pkend .ic{width:14px;height:14px;color:#141618}
 .pkend b{color:var(--ink);font-weight:700}
 .pkhrow{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#FCFCFB}
+.pkhrow .pkhn{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.imgs .pkcov{left:4px;right:auto;top:auto;bottom:4px;width:auto;height:24px;padding:0 8px;font-size:11px;font-weight:700;color:var(--ink)}
+.imgs .pkmain{position:absolute;left:4px;bottom:4px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.hlist{font-size:13px;color:var(--muted);line-height:1.45}
+.pwrow{position:relative;display:block}
+.pwrow .in{padding-right:76px}
+.pwshow{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink)}
+.secnote{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:4px}
+#adminLogin>img{width:auto!important;height:34px!important;max-width:230px;object-fit:contain;align-self:flex-start}
+@media (max-width:760px){#adminLogin{width:calc(100% - 28px)!important;margin:0 auto;padding:22px 18px}}
+@media (max-width:760px){
+.admin{gap:12px;margin-top:0}
+.side{flex:1 1 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.side button{min-height:46px;padding:6px 10px;background:#fff;border:1px solid var(--line);font-size:14px;gap:8px;white-space:normal;line-height:1.2;min-width:0}
+.side .count{margin-left:auto}
+.amain .tablewrap{overflow:visible;background:transparent;border:0;border-radius:0}
+.amain table{min-width:0;font-size:15px}
+.amain thead{display:none}
+.amain tbody,.amain tr,.amain td{display:block;width:100%}
+.amain tr{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 0;margin-bottom:12px}
+.amain td{border-top:0;padding:7px 16px;display:grid;grid-template-columns:minmax(88px,32%) minmax(0,1fr);gap:10px;align-items:center;white-space:normal!important}
+.amain td::before{content:attr(data-label);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.amain td>*{grid-column:2;justify-self:start;max-width:100%}
+.amain td>.in,.amain td>.row,.amain td>select{justify-self:stretch}
+.amain td[data-label=""]{display:flex;flex-wrap:wrap;gap:8px}
+.amain td[data-label=""]::before{display:none}
+.amain td .in{min-width:0!important;width:100%!important}
+.amain td .row{justify-content:flex-start!important}
+.amain .panel{padding:16px}
+.amain .stats{grid-template-columns:1fr 1fr}
+.sheet{padding-left:16px;padding-right:16px}
+.pkhrow{padding:12px}
+.imgs img{width:128px;height:96px}
+.pkbar{position:sticky;bottom:0;z-index:5;background:var(--soft);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));margin:0}
+.pkbar .btn{flex:1;justify-content:center}
+}
 
 .fnews p.fnote{flex:1 1 100%;font-size:12.5px;font-weight:500;letter-spacing:0;line-height:1.5;color:var(--muted);margin-top:2px}
 .fnews p.fnote a{color:inherit;text-decoration:underline}
@@ -1460,7 +1496,8 @@ body.langload #app{opacity:.55;transition:opacity .2s}
     lang:'m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6',
     check:'M20 6 9 17l-5-5', nav:'M3 11 22 2l-9 19-2-8-8-2Z', down:'m6 9 6 6 6-6', arrow:'M7 17L17 7M8 7h9v9', left:'M19 12H5M12 19l-7-7 7-7', right:'M5 12h14M12 5l7 7-7 7',
     plus:'M5 12h14M12 5v14', minus:'M5 12h14', x:'M18 6 6 18M6 6l12 12', menu:'M4 7h16M4 12h16M4 17h16',
-    trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2',
+    edit:'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z',
+trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2',
     inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z',
     chart:'M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3', grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
     sparkle:'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z',
@@ -2074,6 +2111,7 @@ body.langload #app{opacity:.55;transition:opacity .2s}
   const slug = (t) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const findStay = (sl) => { for (const p of PKG.list) for (const h of p.h) if (slug(h[0]) === sl) return [p, h]; return null; };
   const stayImgs = (p, h, hi) => PKGIMG[h[0]] ? PKGIMG[h[0]].map(B) : (PKGHERO[p.d] || []).map(B).concat(p.img ? p.img.map(img) : []);
+  const HDESC = {};
   const DDESC = {
     Mombasa: 'Kenya’s oldest coastal city, with the Old Town, Fort Jesus and long beaches to the north and south. An easy journey from Nairobi on the SGR train.',
     Diani: 'A long stretch of white sand south of Mombasa, known for clear water, coral reefs and relaxed beachfront resorts.',
@@ -2108,7 +2146,7 @@ body.langload #app{opacity:.55;transition:opacity .2s}
           '<div class="sprice"><div><small>Twin sharing</small><strong translate="no">' + pprice(p, h[4] + add) + '</strong><span>per person</span>' + pconv(p, h[4] + add) + '</div><div><small>Single room</small><strong translate="no">' + (h[3] == null ? T('On request') : pprice(p, h[3] + add)) + '</strong><span>per person</span>' + (h[3] == null ? '' : pconv(p, h[3] + add)) + '</div></div>' +
           (p.t ? '<div class="pkswitch" role="group" aria-label="Transport" style="margin:16px 0 0"><button data-pkgt="0" aria-pressed="' + !wt + '">Without transport</button><button data-pkgt="1" aria-pressed="' + wt + '">With transport</button></div>' : '<p class="pkintl" style="margin:16px 0 0;justify-content:flex-start">' + ic('plane', 2) + '<span>' + T('Flights are not included. We can book them for you from Nairobi.') + '</span></p>') +
           (wt ? '<p class="pkadd" style="margin-top:12px">' + ic('plus', 2.2) + '<span>' + esc(p.t[0]) + '</span> <b>' + kes(p.t[1]) + '</b></p>' : '') + '</div>' +
-        '<h2 class="sh">Overview</h2><p class="sp">' + esc(DDESC[p.d] || '') + '</p>' + (p.intl ? '<p class="sp">' + T('A three-night city holiday with breakfast every day, airport transfers and the tours listed below already arranged for you. Tell us your dates and we will match flights from Nairobi.') + '</p>' : '<p class="sp">' + T('A festive season stay on') + ' ' + esc(h[2].toLowerCase()) + ', ' + T('with a minimum stay of') + ' ' + h[1] + ' ' + T('nights') + '. ' + T('Book it as it is, or ask us to add transport, extra nights or activities.') + '</p>') +
+        '<h2 class="sh">Overview</h2>' + (HDESC[h[0]] ? lines(HDESC[h[0]]).map((x) => '<p class="sp">' + esc(x) + '</p>').join('') : '<p class="sp">' + esc(DDESC[p.d] || '') + '</p>') + (p.intl ? '<p class="sp">' + T('A three-night city holiday with breakfast every day, airport transfers and the tours listed below already arranged for you. Tell us your dates and we will match flights from Nairobi.') + '</p>' : '<p class="sp">' + T('A festive season stay on') + ' ' + esc(h[2].toLowerCase()) + ', ' + T('with a minimum stay of') + ' ' + h[1] + ' ' + T('nights') + '. ' + T('Book it as it is, or ask us to add transport, extra nights or activities.') + '</p>') +
         '<h2 class="sh">About this stay</h2><div class="sfeat">' + feats.map((f) => '<div><span class="sfi">' + ic(f[0], 1.9) + '</span><span><b>' + T(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></div>').join('') + '</div>' +
         '<h2 class="sh">Booking terms</h2><div class="srules"><div><h3>Included</h3><ul>' + pincs(p).map((x) => '<li>' + esc(x) + '</li>').join('') + (wt ? '<li>' + esc(p.t[0]) + '</li>' : '') + '</ul></div><div><h3>Add-ons we can arrange</h3><p class="addnote">Not part of the package price. Tick any of them when you book and we add them for you.</p>' + addonsHTML(p, wt) + '</div></div>' +
         '<p class="note" style="margin-top:14px">Prices are subject to availability at the time of booking. We confirm every detail with you before anything is booked.</p>' +
@@ -2227,7 +2265,7 @@ body.langload #app{opacity:.55;transition:opacity .2s}
   const STATUS = { new: ['New', ''], contacted: ['Contacted', 'warn'], confirmed: ['Confirmed', 'ok'], cancelled: ['Cancelled', 'grey'] };
   const authed = () => FRAPPE ? !!S.me : true;
   function vLogin() {
-    return '<section class="wrap" style="min-height:100vh;display:grid;place-items:center;padding:40px 0"><form id="adminLogin" class="panel form" style="width:min(420px,100%)" novalidate><img loading="lazy" decoding="async" src="' + img('logo') + '" alt="Pals Travel &amp; Leisure" style="height:36px;width:auto"><h1 style="font-size:28px;margin-top:8px">Admin sign in</h1><p class="note">Manage safaris, the car hire fleet and booking requests.</p><label class="f">Email or username<input class="in" name="u" autocomplete="username" required></label><label class="f">Password<input class="in" name="p" type="password" autocomplete="current-password" required></label><p class="note" data-err role="alert" style="color:var(--red2);font-weight:600"></p><button class="btn" type="submit" style="width:100%">Sign in' + ARR + '</button><a href="#home" class="note" style="text-align:center">Back to the website</a></form></section>';
+    return '<section class="wrap" style="min-height:100vh;display:grid;place-items:center;padding:40px 0"><form id="adminLogin" class="panel form" style="width:min(420px,100%)" novalidate><img loading="lazy" decoding="async" src="' + img('logo') + '" alt="Pals Travel &amp; Leisure" style="height:36px;width:auto"><h1 style="font-size:28px;margin-top:8px">Admin sign in</h1><p class="note">Manage safaris, the car hire fleet and booking requests.</p><label class="f">Email or username<input class="in" name="u" autocomplete="username" required></label><label class="f">Password<span class="pwrow"><input class="in" name="p" type="password" autocomplete="current-password" required><button type="button" class="pwshow" data-pwshow aria-label="Show password">Show</button></span></label><p class="note" data-err role="alert" style="color:var(--red2);font-weight:600">' + (S.idleOut ? 'You were signed out after 30 minutes without use. Please sign in again.' : '') + '</p><button class="btn" type="submit" style="width:100%">Sign in' + ARR + '</button><p class="secnote">' + ic('shield') + '<span>For Pals website admins only. After 5 wrong passwords the account is locked for 10 minutes, and you are signed out after 30 minutes without use.</span></p><a href="#home" class="note" style="text-align:center">Back to the website</a></form></section>';
   }
   function vAdmin() {
     if (FRAPPE && !S.meChecked) return '<p class="center muted" style="padding:160px 0">Checking your sign-in…</p>';
@@ -2528,7 +2566,7 @@ body.langload #app{opacity:.55;transition:opacity .2s}
   const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
   function pkgFromDoc(o) {
     const intl = !!(o.country && o.country !== 'Kenya'); const t = o.tName ? [o.tName, Number(o.tPrice) || 0] : null;
-    (o.hotels || []).forEach((h) => { if (h.name && h.images && h.images.length) PKGIMG[h.name] = h.images; });
+    (o.hotels || []).forEach((h) => { if (h.name && h.images && h.images.length) PKGIMG[h.name] = h.images; if (h.name && h.about) HDESC[h.name] = h.about; });
     if (o.images && o.images.length) PKGHERO[o.d] = o.images;
     if (o.about) DDESC[o.d] = o.about;
     return { id: o.id, d: o.d, country: intl ? o.country : '', cur: o.cur || 'KES', intl, from: o.from, until: o.until, inc: lines(o.included), exNo: lines(o.excluded), exYes: lines(o.excluded), t,
@@ -2537,7 +2575,7 @@ body.langload #app{opacity:.55;transition:opacity .2s}
   function pkgToDoc(q, i) {
     return { d: q.d, country: q.country || 'Kenya', cur: q.cur || 'KES', from: pkFromDay(q), until: pkUntil(q), nights: q.h[0][1], board: q.h[0][2], included: pincs(q).join('\n'), excluded: (q.exYes || []).join('\n'),
       tName: q.t ? q.t[0] : '', tPrice: q.t ? q.t[1] : '', about: DDESC[q.d] || '', images: PKGHERO[q.d] || [], live: true, order: i,
-      hotels: q.h.map((h) => ({ name: h[0], twin: h[4], single: h[3] == null ? '' : h[3], board: h[2], images: PKGIMG[h[0]] || [] })) };
+      hotels: q.h.map((h) => ({ name: h[0], twin: h[4], single: h[3] == null ? '' : h[3], board: h[2], about: HDESC[h[0]] || '', images: PKGIMG[h[0]] || [] })) };
   }
   function setPackages(docs) {
     S.pkgDocs = (docs || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -2553,12 +2591,15 @@ body.langload #app{opacity:.55;transition:opacity .2s}
     if (S.pkDraft) return aPkEditor(S.pkDraft);
     const head = '<div class="panel"><div class="row" style="flex-wrap:wrap;gap:10px"><div><h2 style="font-size:20px">Holiday packages</h2><p class="muted" style="font-size:14px;margin-top:4px">Add a destination, its hotels and prices, and the dates it is on sale. It appears on the website straight away, in every language, and hides itself the day after it ends.</p></div>' + (can ? '<button class="btn sm" data-pknew>' + ic('plus') + 'Add a package</button>' : '') + '</div></div>';
     if (!docs.length) return head + '<div class="panel"><h3 style="font-size:17px">The website is showing the built-in festive packages</h3><p class="muted" style="font-size:14px;margin:6px 0 14px">Copy them into the database once so you can edit prices, hotels, photos and dates here.</p>' + (can ? '<button class="btn" data-pkimport>Copy the ' + PKG_BUILTIN.length + ' current packages here' + ARR + '</button>' : '<p class="note">Connect the database to edit packages (see the README).</p>') + '</div>';
-    return head + '<div class="panel"><div class="tablewrap"><table><thead><tr><th>Destination</th><th>Dates</th><th>Hotels</th><th>From</th><th>Status</th><th></th></tr></thead><tbody>' +
-      docs.map((o) => { const st = pkState(o); const lo = Math.min.apply(null, (o.hotels || []).map((h) => Number(h.twin) || 1e12)); return '<tr><td><strong>' + esc(o.d) + '</strong><div class="muted" style="font-size:13px">' + esc(o.country || 'Kenya') + '</div></td><td style="font-size:13.5px">' + esc(fmtDay(o.from || PKG.starts)) + ' – ' + esc(fmtDay(o.until || PKG.ends)) + '</td><td>' + (o.hotels || []).length + '</td><td>' + (lo < 1e12 ? esc((o.cur || 'KES') + ' ' + lo.toLocaleString('en-US')) : '–') + '</td><td><span class="pill ' + st[0] + '">' + st[1] + '</span></td><td style="white-space:nowrap">' + (can ? '<button class="btn line sm" data-pkedit="' + esc(o.id) + '">Edit</button> <button class="btn line sm" data-pkdel="' + esc(o.id) + '" aria-label="Delete ' + esc(o.d) + '">' + ic('x') + '</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    const allH = [].concat.apply([], docs.map((o) => (o.hotels || []).map((h, i) => ({ o, h, i }))));
+    return head + '<div class="panel"><h2 style="font-size:20px;margin-bottom:10px">Destinations</h2><div class="tablewrap"><table><thead><tr><th>Destination</th><th>Dates</th><th>Hotels</th><th>From</th><th>Status</th><th></th></tr></thead><tbody>' +
+      docs.map((o) => { const st = pkState(o); const lo = Math.min.apply(null, (o.hotels || []).map((h) => Number(h.twin) || 1e12)); return '<tr><td><strong>' + esc(o.d) + '</strong><div class="muted" style="font-size:13px">' + esc(o.country || 'Kenya') + '</div></td><td style="font-size:13.5px">' + esc(fmtDay(o.from || PKG.starts)) + ' – ' + esc(fmtDay(o.until || PKG.ends)) + '</td><td><b>' + (o.hotels || []).length + '</b><div class="hlist">' + esc((o.hotels || []).map((h) => h.name).filter(Boolean).join(', ')) + '</div></td><td>' + (lo < 1e12 ? esc((o.cur || 'KES') + ' ' + lo.toLocaleString('en-US')) : '–') + '</td><td><span class="pill ' + st[0] + '">' + st[1] + '</span></td><td style="white-space:nowrap">' + (can ? '<button class="btn line sm" data-pkedit="' + esc(o.id) + '">' + ic('edit') + 'Edit</button> <button class="btn line sm" data-pkdel="' + esc(o.id) + '" aria-label="Delete ' + esc(o.d) + '">' + ic('trash') + '</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>' +
+      '<div class="panel"><div class="row" style="margin-bottom:6px;flex-wrap:wrap;gap:8px"><h2 style="font-size:20px">All hotels</h2><span class="pill grey">' + allH.length + ' hotels</span></div><p class="muted" style="font-size:14px;margin-bottom:12px">Every hotel in every package. Tap Edit to change its prices, photos or description.</p><div class="tablewrap"><table><thead><tr><th>Photo</th><th>Hotel</th><th>Destination</th><th>Sharing</th><th>Single</th><th>Photos</th><th>Description</th><th></th></tr></thead><tbody>' +
+      allH.map((x) => { const im = (x.h.images || [])[0]; const cur = x.o.cur || 'KES'; return '<tr><td>' + (im ? '<img loading="lazy" decoding="async" class="thumb" src="' + B(im) + '" alt="">' : '<span class="pill grey">No photo</span>') + '</td><td><strong>' + esc(x.h.name || '—') + '</strong></td><td>' + esc(x.o.d) + '</td><td>' + (Number(x.h.twin) ? esc(cur + ' ' + Number(x.h.twin).toLocaleString('en-US')) : '–') + '</td><td>' + (x.h.single === '' || x.h.single == null ? 'On request' : esc(cur + ' ' + Number(x.h.single).toLocaleString('en-US'))) + '</td><td>' + (x.h.images || []).length + '</td><td>' + (x.h.about ? '<span class="pill green">Added</span>' : '<span class="pill grey">Missing</span>') + '</td><td>' + (can ? '<button class="btn line sm" data-pkedit="' + esc(x.o.id) + '" data-pkhi="' + x.i + '">' + ic('edit') + 'Edit</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
   }
   function aPkEditor(o) {
     const f = (k, label, type, extra) => '<label class="f">' + label + (type === 'area' ? '<textarea class="in" data-pk="' + k + '" rows="5">' + esc(o[k] == null ? '' : o[k]) + '</textarea>' : '<input class="in" type="' + (type || 'text') + '" data-pk="' + k + '" value="' + esc(o[k] == null ? '' : o[k]) + '"' + (extra || '') + '>') + '</label>';
-    const photos = (list, i) => '<div class="imgs">' + (list || []).map((id, j) => '<figure><img loading="lazy" src="' + B(id) + '" alt=""><button type="button" data-pkrm="' + i + '|' + j + '" aria-label="Remove photo">×</button></figure>').join('') + '</div>' + (S.assets ? '<label class="btn line sm" style="margin-top:8px">' + ic('upload') + 'Add photos<input type="file" accept="image/*" multiple data-pkup="' + i + '" style="position:absolute;opacity:0;width:1px;height:1px"></label>' : '');
+    const photos = (list, i) => '<div class="imgs">' + (list || []).map((id, j) => '<figure><img loading="lazy" src="' + B(id) + '" alt="">' + (j ? '<button type="button" class="pkcov" data-pkcov="' + i + '|' + j + '" aria-label="Make this the main photo">Make main</button>' : '<span class="pkmain">Main</span>') + '<button type="button" data-pkrm="' + i + '|' + j + '" aria-label="Remove photo">×</button></figure>').join('') + '</div>' + (S.assets ? '<label class="btn line sm" style="margin-top:8px">' + ic('upload') + 'Add photos<input type="file" accept="image/*" multiple data-pkup="' + i + '" style="position:absolute;opacity:0;width:1px;height:1px"></label><p class="note" style="margin-top:6px">Phone photos are made smaller before they upload. The first photo is the main one.</p>' : '');
     return '<div class="panel"><div class="row" style="flex-wrap:wrap;gap:10px"><h2 style="font-size:20px">' + (o.id ? 'Edit ' + esc(o.d || 'package') : 'New package') + '</h2><div class="row" style="gap:8px"><button class="btn line sm" data-pkcancel>Cancel</button><button class="btn sm" data-pksave>Save package</button></div></div></div>' +
       '<div class="panel"><h3 style="font-size:16px;margin-bottom:10px">Destination</h3><div class="fgrid">' + f('d', 'Destination name (e.g. Dubai)') + f('country', 'Country (Kenya for local stays)') + '<label class="f">Prices are in<select class="in" data-pk="cur">' + ['KES', 'USD'].map((c) => '<option' + ((o.cur || 'KES') === c ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></label>' + f('nights', 'Nights', 'number', ' min="1"') + f('board', 'Meal plan (e.g. Bed & breakfast)') + '</div>' + f('about', 'Short description of the destination', 'area') +
       '<h4 style="font-size:14px;margin:6px 0 4px">Destination photos</h4>' + photos(o.images, -1) + '</div>' +
@@ -2566,8 +2607,8 @@ body.langload #app{opacity:.55;transition:opacity .2s}
       '<div class="panel"><h3 style="font-size:16px;margin-bottom:10px">What’s included and add-ons</h3>' + f('included', 'Included (one per line)', 'area') + f('excluded', 'Not included, offered as add-ons (one per line, e.g. Flight tickets)', 'area') +
       '<div class="fgrid">' + f('tName', 'Optional transport (e.g. Return SGR tickets)') + f('tPrice', 'Transport price per person', 'number', ' min="0"') + '</div><p class="note">Set add-on prices in “Add-ons & prices”. Anything without a price shows as “Price on request”.</p></div>' +
       '<div class="panel"><div class="row" style="margin-bottom:10px"><h3 style="font-size:16px">Hotels</h3><button type="button" class="btn line sm" data-pkhadd>' + ic('plus') + 'Add hotel</button></div>' +
-      (o.hotels || []).map((h, i) => '<div class="pkhrow"><div class="fgrid"><label class="f">Hotel name<input class="in" data-pkh="' + i + '|name" value="' + esc(h.name || '') + '"></label><label class="f">Price per person sharing<input class="in" type="number" min="0" data-pkh="' + i + '|twin" value="' + esc(h.twin == null ? '' : h.twin) + '"></label><label class="f">Single room price (optional)<input class="in" type="number" min="0" data-pkh="' + i + '|single" value="' + esc(h.single == null ? '' : h.single) + '" placeholder="On request"></label><label class="f">Meal plan (if different)<input class="in" data-pkh="' + i + '|board" value="' + esc(h.board || '') + '"></label></div>' + photos(h.images, i) + '<button type="button" class="btn line sm" data-pkhdel="' + i + '" style="margin-top:10px">Remove hotel</button></div>').join('') + '</div>' +
-      '<div class="ctas" style="justify-content:flex-end"><button class="btn line" data-pkcancel>Cancel</button><button class="btn" data-pksave>Save package' + ARR + '</button></div>';
+      (o.hotels || []).map((h, i) => '<div class="pkhrow" id="pkh-' + i + '"><p class="pkhn">Hotel ' + (i + 1) + (h.name ? ' · ' + esc(h.name) : '') + '</p><div class="fgrid"><label class="f">Hotel name<input class="in" data-pkh="' + i + '|name" value="' + esc(h.name || '') + '"></label><label class="f">Price per person sharing<input class="in" type="number" min="0" data-pkh="' + i + '|twin" value="' + esc(h.twin == null ? '' : h.twin) + '"></label><label class="f">Single room price (optional)<input class="in" type="number" min="0" data-pkh="' + i + '|single" value="' + esc(h.single == null ? '' : h.single) + '" placeholder="On request"></label><label class="f">Meal plan (if different)<input class="in" data-pkh="' + i + '|board" value="' + esc(h.board || '') + '"></label></div><label class="f">Description of this hotel (shown on its page; one paragraph per line)<textarea class="in" rows="4" data-pkh="' + i + '|about" placeholder="Rooms, pool, beach, restaurants, what is nearby…">' + esc(h.about || '') + '</textarea></label>' + photos(h.images, i) + '<button type="button" class="btn line sm" data-pkhdel="' + i + '" style="margin-top:10px">Remove hotel</button></div>').join('') + '</div>' +
+      '<div class="ctas pkbar" style="justify-content:flex-end"><button class="btn line" data-pkcancel>Cancel</button><button class="btn" data-pksave>Save package' + ARR + '</button></div>';
   }
   async function pkWrite(doc, id) {
     if (FRAPPE) { const it = await fx('pals_website.api.save_item', { kind: 'packages', name: id || undefined, data: doc }); const all = (S.pkgDocs || []).filter((x) => x.id !== it.id); all.push(it); setPackages(all); return it.id; }
@@ -2585,13 +2626,14 @@ body.langload #app{opacity:.55;transition:opacity .2s}
     }
   });
   document.addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-pknew],[data-pkedit],[data-pkcancel],[data-pksave],[data-pkhadd],[data-pkhdel],[data-pkrm],[data-pkdel],[data-pkimport]'); if (!b) return;
+    const b = e.target.closest('[data-pknew],[data-pkedit],[data-pkcancel],[data-pksave],[data-pkhadd],[data-pkhdel],[data-pkrm],[data-pkcov],[data-pkdel],[data-pkimport]'); if (!b) return;
     const d = b.dataset;
     if (d.pknew !== undefined) { S.pkDraft = { d: '', country: 'Kenya', cur: 'KES', nights: 3, board: '', from: new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), until: '', included: '', excluded: 'Flight tickets', live: true, order: (S.pkgDocs || []).length, hotels: [{ name: '', twin: '', single: '', images: [] }], images: [] }; render(); return; }
-    if (d.pkedit) { const o = (S.pkgDocs || []).find((x) => x.id === d.pkedit); if (o) { S.pkDraft = JSON.parse(JSON.stringify(o)); S.pkDraft.hotels = S.pkDraft.hotels || []; render(); } return; }
+    if (d.pkedit) { const o = (S.pkgDocs || []).find((x) => x.id === d.pkedit); if (o) { S.pkDraft = JSON.parse(JSON.stringify(o)); S.pkDraft.hotels = S.pkDraft.hotels || []; render(); const el = d.pkhi !== undefined ? document.getElementById('pkh-' + d.pkhi) : document.querySelector('.amain'); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); } return; }
     if (d.pkcancel !== undefined) { S.pkDraft = null; render(); return; }
-    if (d.pkhadd !== undefined) { S.pkDraft.hotels.push({ name: '', twin: '', single: '', images: [] }); render(); return; }
-    if (d.pkhdel !== undefined) { S.pkDraft.hotels.splice(+d.pkhdel, 1); render(); return; }
+    if (d.pkhadd !== undefined) { S.pkDraft.hotels.push({ name: '', twin: '', single: '', about: '', images: [] }); render(); const el = document.getElementById('pkh-' + (S.pkDraft.hotels.length - 1)); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (d.pkcov) { const [i, j] = d.pkcov.split('|').map(Number); const list = i < 0 ? S.pkDraft.images : S.pkDraft.hotels[i].images; list.unshift(list.splice(j, 1)[0]); render(); return; }
+    if (d.pkhdel !== undefined) { if (!confirm('Remove this hotel from the package?')) return; S.pkDraft.hotels.splice(+d.pkhdel, 1); render(); return; }
     if (d.pkrm) { const [i, j] = d.pkrm.split('|').map(Number); (i < 0 ? S.pkDraft.images : S.pkDraft.hotels[i].images).splice(j, 1); render(); return; }
     if (d.pksave !== undefined) {
       const o = S.pkDraft; o.hotels = (o.hotels || []).filter((h) => String(h.name || '').trim());
@@ -2624,12 +2666,31 @@ body.langload #app{opacity:.55;transition:opacity .2s}
     if (S.drawer && S.drawer.type === 'booking') { const r = S.bookings.find((x) => x.owner === S.drawer.owner && x.id === S.drawer.id); if (r) h += bookingSheet(r); }
     if (S.drawer && S.drawer.type === 'item') { const list = S.drawer.kind === 'tours' ? S.tours : S.cars; const t = list.find((x) => x.id === S.drawer.id); if (t) h += itemSheet(S.drawer.kind, t); }
     app.innerHTML = h;
+    if (isAdmin) labelTables();
     $('#layer').innerHTML = S.drawer && S.drawer.type === 'request' ? requestSheet() : '';
     S.pending = false; reveal(); counters(); setMeta(); setTripSchema();
     if (S.stay) { const f = findStay(S.stay); const fm = $('.sbook form'); if (f && fm) { const sel = fm.querySelector('select[name="hotel"]'); if (sel) sel.value = f[0].d + ' · ' + f[1][0]; const trn = fm.querySelector('input[name="transport"][value="' + (S.pkgT ? 'With transport' : 'Without transport') + '"]'); if (trn) trn.checked = true; } }
     renderConsent(); tr($('#navwrap')); tr($('#app')); tr($('#layer')); tr($('#consent'));
     if (S.goPkg && $('#packages')) { S.goPkg = false; setTimeout(() => { const el = $('#packages'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
   }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-pwshow]'); if (!b) return; const inp = b.parentNode.querySelector('input'); const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); });
+  // Admins are signed out after 30 minutes without use, so a phone or shared computer left open does not stay signed in.
+  const IDLE_MS = 30 * 60e3; S.lastAct = Date.now();
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => document.addEventListener(ev, () => { S.lastAct = Date.now(); }, { passive: true, capture: true }));
+  async function idleCheck() { if (!S.me || Date.now() - (S.lastAct || 0) < IDLE_MS) return; try { await fx('logout'); } catch (er) {} setMe(null); S.idleOut = true; S.pkDraft = null; S.drawer = null; if (S.view === 'admin2') render(); }
+  setInterval(idleCheck, 30e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) idleCheck(); });
+  // Phone photos are often 4–8 MB: make them at most 1800 px wide as JPEG before they upload.
+  async function shrinkImage(file) {
+    try {
+      if (!/^image\/(jpeg|png|webp|heic|heif)/i.test(file.type || '') || file.size < 400 * 1024 || !window.createImageBitmap) return file;
+      const bmp = await createImageBitmap(file); const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.84)); if (!blob || blob.size >= file.size) return file;
+      return new File([blob], String(file.name || 'photo').replace(/\.[a-z0-9]+$/i, '') + '.jpg', { type: 'image/jpeg' });
+    } catch (er) { return file; }
+  }
+  function labelTables() { document.querySelectorAll('.amain table, .sheet table').forEach((t) => { const hs = Array.from(t.querySelectorAll('thead th')).map((th) => th.textContent.trim()); t.querySelectorAll('tbody tr').forEach((tr) => Array.from(tr.children).forEach((td, i) => td.setAttribute('data-label', hs[i] || ''))); }); }
   function requestSheet() { const k = S.drawer.kind; return '<div class="drawer modal" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(FORMS[k].title) + '"><button class="xclose" data-closebtn aria-label="Close" title="Close">' + ic('x', 2.2) + '</button><div class="sbody">' + formHTML(k, null) + '</div></div></div>'; }
   function busy() {
     const a = document.activeElement;
@@ -2842,10 +2903,10 @@ body.langload #app{opacity:.55;transition:opacity .2s}
         await fx('login', { usr: String(fd.get('u') || '').trim(), pwd: String(fd.get('p') || '') });
         const me = await fx('pals_website.api.whoami', null, 'GET');
         if (!me || !me.is_admin) { try { await fx('logout'); } catch (er) {} setMe(null); btn.disabled = false; err.textContent = 'This account is not allowed to manage the website.'; return; }
-        S.atab = 'overview'; await loadServer(); render();
+        S.atab = 'overview'; S.idleOut = false; S.lastAct = Date.now(); await loadServer(); render();
       } catch (er) {
         btn.disabled = false;
-        err.textContent = er.code === 401 ? 'Wrong email/username or password.' : er.code === 429 ? 'Too many attempts. Please wait a few minutes and try again.' : !er.code ? 'Cannot reach the server. Check your connection and try again.' : (er.server || 'Sign-in failed (' + er.code + ').');
+        err.textContent = /lock|disabled|blocked/i.test(String(er.server || '')) ? String(er.server) : er.code === 401 ? 'Wrong email/username or password.' : er.code === 429 ? 'Too many attempts. Please wait a few minutes and try again.' : !er.code ? 'Cannot reach the server. Check your connection and try again.' : (er.server || 'Sign-in failed (' + er.code + ').');
       }
       return;
     }
@@ -2908,7 +2969,7 @@ body.langload #app{opacity:.55;transition:opacity .2s}
   (async () => {
     if (FRAPPE) {
       S.uid = 'guest';
-      S.assets = { upload: async (file) => { const fd = new FormData(); fd.append('file', file, file.name); fd.append('is_private', '0'); fd.append('folder', 'Home'); const m = await fx('upload_file', fd); const u = (m && m.file_url) || ''; return { id: /^https?:/.test(u) ? u : FRAPPE_URL.replace(/\/+$/, '') + u }; } };
+      S.assets = { upload: async (file) => { file = await shrinkImage(file); const fd = new FormData(); fd.append('file', file, file.name); fd.append('is_private', '0'); fd.append('folder', 'Home'); const m = await fx('upload_file', fd); const u = (m && m.file_url) || ''; return { id: /^https?:/.test(u) ? u : FRAPPE_URL.replace(/\/+$/, '') + u }; } };
       await loadServer();
       setInterval(() => { if (S.canEdit && S.view === 'admin2' && !document.hidden) loadRequests().then(refresh); }, 60000);
       return;
