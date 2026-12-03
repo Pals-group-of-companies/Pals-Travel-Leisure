@@ -1,6 +1,6 @@
 # Pals Website app for Frappe / ERPNext
 
-> **palsgroup.frappe.cloud already has this set up without the app.** The same API (`pals_website.api.*`) runs there as Server Scripts, with the **Pals Website Item** and **Pals Booking Request** doctypes and the **Pals Website Manager** role. Only the three settings in the main README (CORS, the `admin.palstravelleisure.co.ke` domain, the live website domain) are left. Use this app for a self-hosted Frappe server instead.
+> **palsgroup.frappe.cloud already has this set up without the app.** The same API (`pals_website.api.*`) runs there as Server Scripts, with the **Pals Website Item** and **Pals Booking Request** doctypes and the **Pals Website Manager** role. The website reaches it through `/erp` on its own address (see `vercel.json`), so nothing else needs setting up. Use this app for a self-hosted Frappe server instead.
 
 This small Frappe app is the website's server. It:
 
