@@ -2,6 +2,14 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/erp/api/:path*",
+      "destination": "https://palsgroup.frappe.cloud/api/:path*"
+    },
+    {
+      "source": "/erp/files/:path*",
+      "destination": "https://palsgroup.frappe.cloud/files/:path*"
+    },
+    {
       "source": "/((?!api/|assets/|data/|i18n/|admin2|llms\\.txt|robots\\.txt|sitemap\\.xml|favicon).*)",
       "destination": "/index.html"
     }
