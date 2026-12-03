@@ -1422,6 +1422,61 @@ body.langload #app{opacity:.55;transition:opacity .2s}
 [dir="rtl"] .hring{right:auto;left:-6px;transform:translate(-50%,-50%)}
 [dir="rtl"] .hchips{right:auto;left:-30px}
 [dir="rtl"] .hchips a:hover{transform:translateX(4px)}
+
+/* ---- Admin: plain white, no texture ---- */
+body.is-admin{--bg:#fff;--soft:#fff;--grain:none;background:#fff!important;background-image:none!important}
+body.is-admin::before{background:#fff!important;background-image:none!important}
+body.is-admin .view-admin2{background:#fff}
+body.is-admin .panel,body.is-admin .stat,body.is-admin #adminLogin,body.is-admin .tablewrap{background:#fff!important;background-image:none!important}
+body.is-admin #adminLogin{border:1px solid #E6E8EC;border-radius:22px;padding:30px 30px 24px!important;gap:6px;box-shadow:0 30px 60px -40px rgba(15,45,82,.35)}
+@media (max-width:760px){body.is-admin #adminLogin{padding:22px 18px!important}}
+body.is-admin .side{box-shadow:none}
+body.is-admin .amain .panel,body.is-admin .amain .stat{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+/* ---- Admin dashboard ---- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:#fff}
+.kpi .kh{display:flex;align-items:center;gap:10px}
+.kpi .kt{width:36px;height:36px;border-radius:12px;background:#EEF3FA;color:#0F2D52;display:grid;place-items:center;flex:none}
+.kpi .kt .ic{width:20px;height:20px}
+.kpi .kl{font-size:13px;color:var(--muted)}
+.kpi .kv{font-size:26px;font-weight:700;line-height:1.15;margin-top:4px;color:var(--ink);white-space:nowrap}
+.kpi .kd{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:2px;background:#EEF3FA;color:#0F2D52}
+.kpi .kd.up{background:#E7F6EC;color:#1F7A3E}.kpi .kd.down{background:#FDECEC;color:#B42318}
+.dcols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.dcols>.panel{margin:0}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dh h2{font-size:18px}
+.rev svg{width:100%;height:auto;display:block}
+.dcal{user-select:none}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calg .dw{font-size:11px;font-weight:700;color:var(--muted);padding:4px 0}
+.calg button{position:relative;border:0;background:transparent;border-radius:10px;min-height:38px;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
+.calg button:hover{background:#F2F4F7}
+.calg button.has{background:#EEF3FA;color:#0F2D52}
+.calg button.has::after{content:attr(data-n);position:absolute;top:2px;right:4px;font-size:9.5px;font-weight:800;color:#E61E28}
+.calg button.today{box-shadow:inset 0 0 0 2px #0F2D52}
+.calg button.sel{background:#0F2D52;color:#fff}
+.calg button.sel::after{color:#fff}
+.calg .blank{min-height:38px}
+.calnav{display:flex;gap:6px}
+.calnav button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.dayl{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.evt{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #F1F2F4}
+.evt:last-child{border-bottom:0}
+.evt .dt{flex:none;width:46px;border-radius:10px;background:#F2F4F7;text-align:center;padding:5px 0;line-height:1.1}
+.evt .dt b{display:block;font-size:17px}.evt .dt span{font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.evt .et{flex:1;min-width:0;font-size:14px}
+.evt .et .meta{display:block}
+.evt .em{text-align:right;font-size:13px;white-space:nowrap}
+.mpill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:3px}
+.mpill.paid{background:#E7F6EC;color:#1F7A3E}.mpill.part{background:#FFF4D6;color:#8A5A00}.mpill.unpaid{background:#FDECEC;color:#B42318}.mpill.quote{background:#EEF3FA;color:#0F2D52}
+.tops .tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;font-size:14px;margin:8px 0 2px}
+.tops .bar{height:8px;border-radius:999px;background:#EEF3FA;overflow:hidden}
+.tops .bar i{display:block;height:100%;background:#0F2D52;border-radius:999px}
+.hp td .chg{font-size:12px;font-weight:700}
+.hp td .chg.up{color:#B42318}.hp td .chg.down{color:#1F7A3E}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.dcols{grid-template-columns:1fr}.kpi .kv{font-size:19px}.kpi{padding:12px}.kpi .kl{font-size:12px;line-height:1.25}}
+@media (max-width:600px){.evt{flex-wrap:wrap}.evt .et{flex:1 1 calc(100% - 60px)}.evt .em{flex:1 1 100%;text-align:left;padding-left:56px;white-space:normal}}
 </style>
 </head>
 <body>
@@ -2272,7 +2327,7 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     if (!authed()) return '<div data-noi18n>' + vLogin() + '</div>';
     const tabs = [['overview', 'grid', 'Overview', ''], ['bookings', 'inbox', 'Booking requests', S.bookings.length], ['people', 'users', 'Interested people', people().length], ['tours', 'map', 'Safaris & tours', S.tours.length], ['fleet', 'car', 'Car hire fleet', S.cars.length], ['packages', 'calendar', 'Holiday packages', (S.pkgDocs && S.pkgDocs.length) || PKG_BUILTIN.length], ['addons', 'tag', 'Add-ons & prices', Object.keys(ADDON_DEFAULT).length], ['reports', 'chart', 'Reports', '']];
     const body = S.needsImport && S.canEdit ? '<div class="panel"><h2 style="font-size:22px">Load your safaris and vehicles</h2><p class="muted" style="margin-top:8px">The server has no tours or vehicles yet. Copy the ones from the website files into it once, then manage everything here.</p><button class="btn" data-import style="margin-top:16px">Import tours and vehicles' + ARR + '</button></div>' : !S.canEdit ? '<div class="panel">' + (S.standalone ? '<h2 style="font-size:22px">Connect the database to manage the site</h2><p class="muted" style="margin-top:8px">This copy is running without a database, so changes can’t be saved and requests are sent by WhatsApp instead. See the README for how to connect one.</p>' : '<h2 style="font-size:22px">This account can’t make changes</h2><p class="muted" style="margin-top:8px">You’re signed in, but saving needs edit access to this site on claude.ai. Ask the owner to give you edit access.</p>') + '</div>' : { overview: aOverview, bookings: aBookings, people: aPeople, tours: () => aItems('tours'), fleet: () => aItems('cars'), packages: aPackages, addons: aAddons, reports: aReports }[S.atab]();
-    return '<div style="background:#fff;border-bottom:1px solid var(--line)"><div class="wrap row" style="min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px"><div style="display:flex;align-items:center;gap:12px"><img loading="lazy" decoding="async" src="' + img('logo') + '" alt="Pals Travel &amp; Leisure" style="height:30px;width:auto"><span class="pill grey">Admin</span></div><div class="row" style="gap:8px"><a class="btn line sm" href="#home">' + ic('eye') + 'View website</a><button class="btn line sm" data-logout>Sign out</button></div></div></div><section class="wrap" style="padding-top:28px"><h1 style="font-size:clamp(30px,4vw,44px)">Dashboard</h1><p class="muted" style="margin-top:6px">Every change here saves instantly and updates the public website.</p></section><div class="wrap admin view"><nav class="side" aria-label="Admin">' + tabs.map((t) => '<button data-atab="' + t[0] + '"' + (S.atab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[1]) + t[2] + '<span class="count">' + t[3] + '</span></button>').join('') + '</nav><div class="amain">' + body + '</div></div>';
+    return '<div style="background:#fff;border-bottom:1px solid var(--line)"><div class="wrap row" style="min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px"><div style="display:flex;align-items:center;gap:12px"><img loading="lazy" decoding="async" src="' + img('logo') + '" alt="Pals Travel &amp; Leisure" style="height:30px;width:auto"><span class="pill grey">Admin</span></div><div class="row" style="gap:8px"><a class="btn line sm" href="#home">' + ic('eye') + 'View website</a><button class="btn line sm" data-logout>Sign out</button></div></div></div><section class="wrap" style="padding-top:28px"><h1 style="font-size:clamp(28px,4vw,40px)">' + (S.me && S.me.full_name ? 'Hello, ' + esc(String(S.me.full_name).split(' ')[0]) : 'Dashboard') + '</h1><p class="muted" style="margin-top:6px">Bookings, payments, hotel prices and everything on the website. Changes save instantly.</p></section><div class="wrap admin view"><nav class="side" aria-label="Admin">' + tabs.map((t) => '<button data-atab="' + t[0] + '"' + (S.atab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[1]) + t[2] + '<span class="count">' + t[3] + '</span></button>').join('') + '</nav><div class="amain">' + body + '</div></div>';
   }
   function aAddons() {
     const names = Object.keys(ADDON_DEFAULT);
@@ -2292,13 +2347,59 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     return '<p class="muted" style="font-size:14px;margin-bottom:12px">Everyone who has sent a request, newest first. One row per person.</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Country</th><th>Interested in</th><th>Requests</th><th>Last request</th><th></th></tr></thead><tbody>' +
       ps.map((p) => { const ph = String(p.phone || '').replace(/[^0-9]/g, ''); return '<tr><td><strong>' + esc(p.name || '—') + '</strong></td><td>' + esc(p.phone || '—') + '</td><td style="word-break:break-word">' + esc(p.email || '—') + '</td><td>' + esc(p.country || '—') + '</td><td>' + esc(Object.keys(p.items).concat(Object.keys(p.kinds)).slice(0, 3).join(', ')) + '</td><td>' + p.n + '</td><td>' + esc(p.last ? new Date(p.last).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '') + '</td><td><div class="row" style="gap:6px">' + (ph ? '<a class="btn line sm" href="https://wa.me/' + esc(ph) + '" aria-label="WhatsApp ' + esc(p.name) + '">' + ic('wa') + '</a><a class="btn line sm" href="tel:' + esc(p.phone) + '" aria-label="Call ' + esc(p.name) + '">' + ic('phone') + '</a>' : '') + '</div></td></tr>'; }).join('') + '</tbody></table></div>';
   }
+  const KES = (n) => 'KES ' + Math.round(Number(n) || 0).toLocaleString('en-US');
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function moneyPill(e) {
+    if (!e.total) return '<span class="mpill quote">No amount yet</span>';
+    if (e.paid >= e.total - 0.5) return '<span class="mpill paid">Paid</span>';
+    if (e.paid > 0) return '<span class="mpill part">Part paid</span>';
+    if (e.money === 'Quoted' || e.money === 'Estimate') return '<span class="mpill quote">' + esc(e.money) + '</span>';
+    return '<span class="mpill unpaid">Not paid</span>';
+  }
+  function evtRow(e) {
+    const d = e.date ? new Date(e.date + 'T00:00:00') : null;
+    return '<div class="evt"><div class="dt">' + (d ? '<b>' + d.getDate() + '</b><span>' + MON[d.getMonth()] + '</span>' : '<b>–</b>') + '</div><div class="et"><strong>' + esc(e.name || 'No name') + '</strong> <span class="pill grey" style="font-size:11px">' + esc(e.src) + '</span><span class="meta">' + esc([e.what, e.item].filter(Boolean).join(' · ')) + (e.vehicle ? ' · ' + esc(e.vehicle) : '') + '</span></div><div class="em">' + (e.total ? '<b>' + KES(e.paid) + '</b><span class="meta"> of ' + KES(e.total) + '</span><br>' : '') + moneyPill(e) + '</div></div>';
+  }
   function aOverview() {
+    const D = S.dash || { events: [], revenue: [], outstanding: 0, unpaid_count: 0, price_changes: [], today: new Date().toISOString().slice(0, 10) };
+    const today = D.today; const ev = (D.events || []).filter((e) => e.date);
+    const thisM = today.slice(0, 7); const lastD = new Date(today + 'T00:00:00'); lastD.setDate(1); lastD.setMonth(lastD.getMonth() - 1); const lastM = lastD.toISOString().slice(0, 7);
+    const nThis = ev.filter((e) => e.date.slice(0, 7) === thisM).length; const nLast = ev.filter((e) => e.date.slice(0, 7) === lastM).length;
+    const newN = S.bookings.filter((r) => (r.status || 'new') === 'new').length;
+    const rev = D.revenue || []; const paidNow = rev.length ? rev[rev.length - 1][1] : 0; const paidPrev = rev.length > 1 ? rev[rev.length - 2][1] : 0;
+    const delta = (a, b) => { if (!b) return a ? '<span class="kd up">New this month</span>' : '<span class="kd">No change</span>'; const p = Math.round((a - b) / b * 100); return '<span class="kd ' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '+' : '') + p + '% vs last month</span>'; };
+    const kpi = (icn, label, val, extra) => '<div class="kpi"><div class="kh"><span class="kt">' + ic(icn) + '</span><span class="kl">' + label + '</span></div><div class="kv">' + val + '</div>' + (extra || '') + '</div>';
+    let h = '<div class="kpis">' + kpi('calendar', 'Booked for this month', nThis, delta(nThis, nLast)) + kpi('inbox', 'New website requests', newN, '<span class="kd">' + S.bookings.length + ' in total</span>') + kpi('chart', 'Paid this month', KES(paidNow), delta(paidNow, paidPrev)) + kpi('tag', 'Still to collect', KES(D.outstanding), '<span class="kd">' + (D.unpaid_count || 0) + ' unpaid invoices</span>') + '</div>';
+    // revenue chart
+    const max = Math.max(1, ...rev.map((r) => r[1])); const W = 520, H = 210, bw = 46, gap = (W - 40 - rev.length * bw) / Math.max(1, rev.length - 1);
+    let bars = ''; rev.forEach((r, i) => { const x = 30 + i * (bw + gap); const bh = Math.round((r[1] / max) * 140); const y = 170 - bh; const m = MON[Number(r[0].slice(5, 7)) - 1]; bars += '<rect x="' + x + '" y="' + (bh ? y : 168) + '" width="' + bw + '" height="' + Math.max(bh, 2) + '" rx="8" fill="' + (i === rev.length - 1 ? '#0F2D52' : '#C9D6E8') + '"/><text x="' + (x + bw / 2) + '" y="192" text-anchor="middle" font-size="12" fill="#5E6165">' + m + '</text>' + (r[1] ? '<text x="' + (x + bw / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2124">' + (r[1] >= 1000 ? Math.round(r[1] / 1000) + 'K' : Math.round(r[1])) + '</text>' : ''); });
+    const revPanel = '<div class="panel rev"><div class="dh"><h2>Money received</h2><span class="pill grey">Last 6 months · KES</span></div><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Money received by month"><line x1="20" y1="170" x2="' + (W - 6) + '" y2="170" stroke="#E8E9EB"/>' + bars + '</svg>' + (rev.some((r) => r[1]) ? '' : '<p class="note" style="margin-top:6px">Payments recorded against Pals Travel invoices show here.</p>') + '</div>';
+    // calendar
+    const ym = S.calMonth || today.slice(0, 7); const Y = Number(ym.slice(0, 4)), M = Number(ym.slice(5, 7));
+    const byDay = {}; ev.forEach((e) => { (byDay[e.date] = byDay[e.date] || []).push(e); });
+    const dim = new Date(Y, M, 0).getDate(); const lead = (new Date(Y, M - 1, 1).getDay() + 6) % 7;
+    let sel = S.calDay && S.calDay.slice(0, 7) === ym ? S.calDay : (today.slice(0, 7) === ym ? today : (Object.keys(byDay).filter((k) => k.slice(0, 7) === ym).sort()[0] || ym + '-01'));
+    let cells = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((x) => '<span class="dw">' + x + '</span>').join('') + '<span class="blank"></span>'.repeat(lead);
+    for (let d = 1; d <= dim; d++) { const k = ym + '-' + String(d).padStart(2, '0'); const n = (byDay[k] || []).length; cells += '<button type="button" data-calday="' + k + '" class="' + [n ? 'has' : '', k === today ? 'today' : '', k === sel ? 'sel' : ''].join(' ') + '"' + (n ? ' data-n="' + n + '"' : '') + ' aria-label="' + d + ' ' + MON[M - 1] + (n ? ', ' + n + ' booking' + (n > 1 ? 's' : '') : '') + '">' + d + '</button>'; }
+    const dayEv = byDay[sel] || []; const selD = new Date(sel + 'T00:00:00');
+    const calPanel = '<div class="panel dcal"><div class="dh"><h2>' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][M - 1] + ' ' + Y + '</h2><div class="calnav"><button type="button" data-calmove="-1" aria-label="Previous month">‹</button><button type="button" data-calmove="1" aria-label="Next month">›</button></div></div><div class="calg">' + cells + '</div><div class="dayl"><div class="meta" style="font-weight:700;margin-bottom:4px">' + selD.getDate() + ' ' + MON[selD.getMonth()] + ' · ' + (dayEv.length ? dayEv.length + ' booking' + (dayEv.length > 1 ? 's' : '') : 'Nothing booked') + '</div>' + dayEv.map(evtRow).join('') + '</div></div>';
+    h += '<div class="dcols">' + revPanel + calPanel + '</div>';
+    // upcoming and top requested
+    const in30 = new Date(today + 'T00:00:00'); in30.setDate(in30.getDate() + 30); const lim = in30.toISOString().slice(0, 10);
+    const up = ev.filter((e) => e.date >= today && e.date <= lim).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8);
+    const cnt = {}; ev.concat(S.bookings.map((r) => ({ item: r.itemTitle, what: KIND_LABEL[r.kind] || r.kind }))).forEach((e) => { const k = e.item || e.what; if (k) cnt[k] = (cnt[k] || 0) + 1; });
+    const tops = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6); const tmax = tops.length ? tops[0][1] : 1;
+    h += '<div class="dcols"><div class="panel"><div class="dh"><h2>Coming up in the next 30 days</h2><button class="btn line sm" data-atab="bookings">All requests</button></div>' + (up.length ? up.map(evtRow).join('') : '<p class="muted">Nothing booked for the next 30 days yet. Confirmed website requests and trips from the system appear here with what has been paid.</p>') + '</div>' +
+      '<div class="panel tops"><div class="dh"><h2>Most requested</h2></div>' + (tops.length ? tops.map((t) => '<div class="tr"><span>' + esc(t[0]) + '</span><b>' + t[1] + '</b></div><div class="bar"><i style="width:' + Math.round(t[1] / tmax * 100) + '%"></i></div>').join('') : '<p class="muted">Safaris, cars and packages people ask for most show here.</p>') + '</div></div>';
+    // hotel prices
+    const docs = S.pkgDocs || []; const pcs = D.price_changes || [];
+    const rows = []; docs.forEach((o) => (o.hotels || []).forEach((hh, i) => rows.push({ o, h: hh, i })));
+    const lastChg = (dest, hotel) => pcs.find((c) => c.hotel === hotel && c.destination === dest);
+    h += '<div class="panel hp" style="margin-bottom:14px"><div class="dh"><h2>Hotel prices</h2><button class="btn line sm" data-atab="packages">Edit packages</button></div><p class="muted" style="font-size:14px;margin:-4px 0 12px">Every hotel on the website with its price per person. Each time someone changes a price, the old and new price, who changed it and when are kept.</p>' +
+      (rows.length ? '<div class="tablewrap"><table><thead><tr><th>Hotel</th><th>Package</th><th>Twin sharing</th><th>Single</th><th>Last change</th><th></th></tr></thead><tbody>' + rows.map((x) => { const cur = x.o.cur || 'KES'; const c = lastChg(x.o.d, x.h.name); const ch = c ? '<span class="chg ' + (c.now > c.was ? 'up' : 'down') + '">' + esc(c.type) + ': ' + (c.was ? Math.round(c.was).toLocaleString('en-US') + ' → ' : '') + Math.round(c.now).toLocaleString('en-US') + '</span><br><span class="meta">' + esc(c.at.slice(0, 10)) + (c.by ? ' · ' + esc(c.by) : '') + '</span>' : '<span class="meta">No change yet</span>'; return '<tr><td><strong>' + esc(x.h.name || '—') + '</strong><div class="meta">' + esc(x.h.board || '') + '</div></td><td>' + esc(x.o.d) + '</td><td>' + (Number(x.h.twin) ? esc(cur + ' ' + Number(x.h.twin).toLocaleString('en-US')) : '–') + '</td><td>' + (x.h.single === '' || x.h.single == null ? 'On request' : esc(cur + ' ' + Number(x.h.single).toLocaleString('en-US'))) + '</td><td>' + ch + '</td><td>' + (S.canEdit ? '<button class="btn line sm" data-pkedit="' + esc(x.o.id) + '" data-pkhi="' + x.i + '">' + ic('edit') + 'Edit</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="muted">No packages in the database yet. Open Holiday packages to add them.</p>') + '</div>';
     const b = S.bookings.slice().sort((x, y) => (y.createdAt || '').localeCompare(x.createdAt || ''));
-    const week = Date.now() - 7 * 864e5; const newN = b.filter((r) => (r.status || 'new') === 'new').length; const wk = b.filter((r) => new Date(r.createdAt).getTime() > week).length;
-    const liveT = S.tours.filter((t) => t.live !== false).length; const noPrice = S.tours.filter((t) => t.price == null || t.price === '').length;
-    return '<div class="stats">' + [['New requests', newN], ['This week', wk], ['Interested people', people().length], ['Safaris on site', liveT + ' / ' + S.tours.length]].map((x) => '<div class="stat"><span class="meta">' + x[0] + '</span><b style="font-size:30px">' + x[1] + '</b></div>').join('') + '</div>' +
-      (noPrice ? '<div class="panel" style="margin-bottom:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">' + tile('tag') + '<p style="flex:1;min-width:200px"><strong>' + noPrice + ' safari' + (noPrice > 1 ? 's have' : ' has') + ' no price yet.</strong><br><span class="muted">Visitors see “Price on request” until you set one.</span></p><button class="btn sm" data-atab="tours">Set prices</button></div>' : '') +
-      '<div class="panel"><div class="row" style="margin-bottom:8px"><h2 style="font-size:20px">Latest requests</h2><button class="btn line sm" data-atab="bookings">See all</button></div>' + (b.length ? '<ul class="list">' + b.slice(0, 6).map((r) => '<li style="align-items:center"><span class="pill ' + STATUS[r.status || 'new'][1] + '">' + STATUS[r.status || 'new'][0] + '</span><span style="flex:1;min-width:0"><strong>' + esc(r.name) + '</strong> · ' + esc(KIND_LABEL[r.kind] || r.kind) + (r.itemTitle ? ' · ' + esc(r.itemTitle) : '') + '<br><span class="meta">' + esc(new Date(r.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</span></span><button class="btn line sm" data-booking="' + esc(r.owner) + '|' + esc(r.id) + '">Open</button></li>').join('') + '</ul>' : '<p class="muted">No requests yet. They appear here the moment someone sends a form.</p>') + '</div>';
+    const noPrice = S.tours.filter((t) => t.price == null || t.price === '').length;
+    return h + (noPrice ? '<div class="panel" style="margin-bottom:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">' + tile('tag') + '<p style="flex:1;min-width:200px"><strong>' + noPrice + ' safari' + (noPrice > 1 ? 's have' : ' has') + ' no price yet.</strong><br><span class="muted">Visitors see “Price on request” until you set one.</span></p><button class="btn sm" data-atab="tours">Set prices</button></div>' : '') + '<div class="panel"><div class="row" style="margin-bottom:8px"><h2 style="font-size:20px">Latest requests</h2><button class="btn line sm" data-atab="bookings">See all</button></div>' + (b.length ? '<ul class="list">' + b.slice(0, 6).map((r) => '<li style="align-items:center"><span class="pill ' + STATUS[r.status || 'new'][1] + '">' + STATUS[r.status || 'new'][0] + '</span><span style="flex:1;min-width:0"><strong>' + esc(r.name) + '</strong> · ' + esc(KIND_LABEL[r.kind] || r.kind) + (r.itemTitle ? ' · ' + esc(r.itemTitle) : '') + '<br><span class="meta">' + esc(new Date(r.createdAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</span></span><button class="btn line sm" data-booking="' + esc(r.owner) + '|' + esc(r.id) + '">Open</button></li>').join('') + '</ul>' : '<p class="muted">No requests yet. They appear here the moment someone sends a form.</p>') + '</div>';
   }
   function aBookings() {
     const all = S.bookings.slice().sort((x, y) => (y.createdAt || '').localeCompare(x.createdAt || ''));
@@ -2659,7 +2760,7 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     const isAdmin = S.view === 'admin2';
     $('#navwrap').style.display = isAdmin ? 'none' : '';
     $('#footer').style.display = isAdmin ? 'none' : '';
-    document.body.style.background = S.view === 'home' ? 'var(--soft)' : (isAdmin ? 'var(--soft)' : 'var(--bg)');
+    document.body.style.background = S.view === 'home' ? 'var(--soft)' : (isAdmin ? '#fff' : 'var(--bg)'); document.body.classList.toggle('is-admin', isAdmin); document.documentElement.style.background = isAdmin ? '#fff' : '';
     const app = $('#app');
     if (!S.ready && (S.view === 'cars' || (S.view === 'safaris' && S.sub)) && !S.offline) { app.innerHTML = '<p class="center muted" style="padding:120px 0">Loading…</p>'; return; }
     let h = '<div class="view view-' + S.view + '">' + VIEWS[S.view]() + '</div>';
@@ -2797,7 +2898,7 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     }
     S.ready = true; refresh();
   }
-  async function loadRequests() { try { S.bookings = await fx('pals_website.api.get_requests', null, 'GET'); } catch (er) {} }
+  async function loadRequests() { try { S.bookings = await fx('pals_website.api.get_requests', null, 'GET'); } catch (er) {} try { S.dash = await fx('pals_website.api.dashboard', null, 'GET'); } catch (er) {} }
   function download(name, text) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -2871,6 +2972,8 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     if (d.request) { e.preventDefault(); if (d.request === 'tour') { location.hash = 'safaris'; return; } if (d.request === 'car') { location.hash = 'cars'; return; } S.drawer = { type: 'request', kind: d.request }; S.sent = null; render(); }
     if (d.ckind) { const sx = ($('.kinds') || {}).scrollLeft || 0; S.contactKind = d.ckind; S.sent = null; render(); const kb = $('.kinds'); if (kb) kb.scrollLeft = sx; }
     if (d.atab) { S.atab = d.atab; render(); }
+    if (d.calmove) { const base = S.calMonth || ((S.dash && S.dash.today) || new Date().toISOString().slice(0, 10)).slice(0, 7); const dt = new Date(base + '-01T00:00:00'); dt.setMonth(dt.getMonth() + Number(d.calmove)); S.calMonth = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0'); S.calDay = null; render(); return; }
+    if (d.calday) { S.calDay = d.calday; S.calMonth = d.calday.slice(0, 7); render(); return; }
     if (d.bfilter) { S.bfilter = d.bfilter; render(); }
     if (d.booking) { const [owner, id] = d.booking.split('|'); S.drawer = { type: 'booking', owner, id }; render(); }
     if ('closebtn' in d || ('close' in d && e.target === el)) { S.drawer = null; render(); }
