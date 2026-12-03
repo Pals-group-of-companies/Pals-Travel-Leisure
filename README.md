@@ -32,7 +32,24 @@ python3 -m http.server 8000
 
 The site picks one of three modes automatically:
 
-**With the Frappe server (the normal setup).** Set `FRAPPE_URL` at the top of the script in `index.html`. The `pals_website` app on your Frappe/ERPNext server then does the following:
+**With the Frappe server (the normal setup).** `FRAPPE_URL` at the top of the script in `index.html` is set to `https://admin.palstravelleisure.co.ke`, the Pals Group ERP (palsgroup.frappe.cloud) on the company's own domain.
+
+On palsgroup.frappe.cloud the website's server side is already installed as **Server Scripts**, so no custom app has to be installed there. They answer the same `pals_website.api.*` addresses as the app in `frappe-app/`, store safaris and vehicles in **Pals Website Item** and every form in **Pals Booking Request**. In the ERP:
+- each request raises a bell alert for the Travel office and dispatchers;
+- car hire and safari bookings with a date also create a trip in **Dispatch Request** (status Requested), linked back to the request;
+- the request form has buttons to WhatsApp the customer and to create the customer, the trip, a quotation or an invoice;
+- submitted quotations and invoices have a **Customer link** button that makes a PDF link to send by WhatsApp.
+
+Three settings are needed once, in the Frappe Cloud dashboard and at the domain's DNS:
+1. Sites → palsgroup.frappe.cloud → Site Config: `allow_cors` = `["https://palstravelleisure.co.ke", "https://www.palstravelleisure.co.ke"]`.
+2. Sites → palsgroup.frappe.cloud → Domains → add `admin.palstravelleisure.co.ke`, then add the CNAME record Frappe Cloud shows at the DNS provider.
+3. The website itself must be live on `palstravelleisure.co.ke` (not only on `vercel.app`), so the sign-in cookie works.
+
+Until these are done the website runs as before: tours from `data/*.json`, forms by email with WhatsApp as a backup.
+
+Website admins are ERP users with the **Pals Website Manager** role (System Managers can always sign in). Photos uploaded from the dashboard go to Frappe's standard `upload_file` as public files.
+
+The `pals_website` app in `frappe-app/` does the same job for a self-hosted Frappe server:
 - checks the admin sign-in.
 - stores the safaris, the car hire fleet, photos and every booking request.
 - shows changes the admin makes on the website straight away.
