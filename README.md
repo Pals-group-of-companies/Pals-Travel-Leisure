@@ -43,6 +43,8 @@ On palsgroup.frappe.cloud the website's server side is installed as **Server Scr
 - the request form has buttons to WhatsApp the customer and to create the customer, the trip, a quotation or an invoice;
 - submitted quotations and invoices have a **Customer link** button that makes a PDF link to send by WhatsApp.
 
+**Admin security.** Only ERP users with the *Pals Website Manager* or *System Manager* role can use `/admin2`; anyone else is signed out at once. The ERP locks an account for 10 minutes after 5 wrong passwords and asks for strong passwords. The admin page signs people out after 30 minutes without use. `vercel.json` only passes the website's own calls (`pals_website.api.*`, `login`, `logout`, `upload_file`) and `/files` through `/erp`, so a website sign-in cannot reach the rest of the ERP from this address.
+
 If the ERP cannot be reached, the website runs as before: tours from `data/*.json`, forms by email with WhatsApp as a backup.
 
 Website admins are ERP users with the **Pals Website Manager** role (System Managers can always sign in). Photos uploaded from the dashboard go to Frappe's standard `upload_file` as public files.
