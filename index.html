@@ -1423,6 +1423,54 @@ body.langload #app{opacity:.55;transition:opacity .2s}
 [dir="rtl"] .hchips{right:auto;left:-30px}
 [dir="rtl"] .hchips a:hover{transform:translateX(4px)}
 
+
+/* ---- Admin shell: Frappe-style sidebar, hamburger on small screens ---- */
+.ash{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh;background:#fff}
+.asb{position:sticky;top:0;height:100vh;overflow-y:auto;background:#F8F9FA;border-right:1px solid #ECEEF1;display:flex;flex-direction:column;padding:16px 12px 14px}
+.asb-top{display:flex;align-items:center;justify-content:space-between;padding:2px 8px 16px}
+.asb-top img{height:32px;width:auto;display:block}
+.asb-x{display:none}
+.asb-user{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#fff;border:1px solid #ECEEF1;margin-bottom:8px}
+.asb-user .av{flex:none;width:34px;height:34px;border-radius:50%;background:#0F2D52;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.asb-user b{display:block;font-size:14px;line-height:1.2;color:#1F2124}.asb-user small{display:block;color:#7A7F87;font-size:12px}
+.asb-nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.asb-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A8F98;padding:16px 10px 6px}
+.asb-nav button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:36px;padding:6px 10px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:14px;font-weight:500;color:#2A2D33;cursor:pointer;text-align:left}
+.asb-nav button:hover{background:#EDEFF2}
+.asb-nav button[aria-current]{background:#fff;color:#0F2D52;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,.06),inset 0 0 0 1px #E4E7EC}
+.asb-nav .count{font-size:11.5px;font-weight:700;color:#5E6165;background:#EDEFF2;border-radius:999px;padding:1px 8px;min-width:22px;text-align:center}
+.asb-nav button[aria-current] .count{background:#E8EEF7;color:#0F2D52}
+.asb-foot{border-top:1px solid #ECEEF1;margin-top:12px;padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.asb-foot a,.asb-foot button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font:inherit;font-size:14px;color:#2A2D33;background:none;border:0;cursor:pointer;text-decoration:none}
+.asb-foot a:hover,.asb-foot button:hover{background:#EDEFF2}
+.asb-bg{display:none}
+.amn{min-width:0}
+.atop{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:60px;padding:0 32px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #ECEEF1}
+.atop-logo{display:none;height:26px;width:auto}
+.atitle{font-weight:700;font-size:15px;flex:1;min-width:0;color:#1F2124}
+.hamb{display:none;flex:none;width:42px;height:42px;border-radius:12px;border:1px solid #E4E7EC;background:#fff;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0}
+.hamb span{display:block;width:18px;height:2px;border-radius:2px;background:#1F2124}
+.acontent{padding:28px 32px 80px;max-width:1280px}
+.ahello{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em}
+.ahsub{margin:4px 0 20px}
+.acontent>.ahello+.amain{margin-top:18px}
+.ash .amain{margin:0}
+@media (max-width:1023px){
+ .ash{grid-template-columns:1fr}
+ .asb{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);height:100%;z-index:70;transform:translateX(-104%);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px rgba(15,23,42,.25)}
+ .ash.open .asb{transform:none}
+ .asb-bg{display:block;position:fixed;inset:0;border:0;padding:0;margin:0;width:100%;height:100%;background:rgba(15,23,42,.38);z-index:65;opacity:0;pointer-events:none;transition:opacity .25s}
+ .ash.open .asb-bg{opacity:1;pointer-events:auto}
+ .asb-x{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid #E4E7EC;background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#1F2124}
+ .hamb{display:flex}
+ .atop{padding:0 14px;height:62px}
+ .atop-logo{display:block}
+ .atitle{display:none}
+ .atop-v{margin-left:auto}
+ .atop-v span{display:none}
+ .acontent{padding:18px 14px 80px}
+ .asb-nav button{min-height:46px;font-size:15px}
+}
 /* ---- Admin: plain white, no texture ---- */
 body.is-admin{--bg:#fff;--soft:#fff;--grain:none;background:#fff!important;background-image:none!important}
 body.is-admin::before{background:#fff!important;background-image:none!important}
@@ -2327,7 +2375,20 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     if (!authed()) return '<div data-noi18n>' + vLogin() + '</div>';
     const tabs = [['overview', 'grid', 'Overview', ''], ['bookings', 'inbox', 'Booking requests', S.bookings.length], ['people', 'users', 'Interested people', people().length], ['tours', 'map', 'Safaris & tours', S.tours.length], ['fleet', 'car', 'Car hire fleet', S.cars.length], ['packages', 'calendar', 'Holiday packages', (S.pkgDocs && S.pkgDocs.length) || PKG_BUILTIN.length], ['addons', 'tag', 'Add-ons & prices', Object.keys(ADDON_DEFAULT).length], ['reports', 'chart', 'Reports', '']];
     const body = S.needsImport && S.canEdit ? '<div class="panel"><h2 style="font-size:22px">Load your safaris and vehicles</h2><p class="muted" style="margin-top:8px">The server has no tours or vehicles yet. Copy the ones from the website files into it once, then manage everything here.</p><button class="btn" data-import style="margin-top:16px">Import tours and vehicles' + ARR + '</button></div>' : !S.canEdit ? '<div class="panel">' + (S.standalone ? '<h2 style="font-size:22px">Connect the database to manage the site</h2><p class="muted" style="margin-top:8px">This copy is running without a database, so changes can’t be saved and requests are sent by WhatsApp instead. See the README for how to connect one.</p>' : '<h2 style="font-size:22px">This account can’t make changes</h2><p class="muted" style="margin-top:8px">You’re signed in, but saving needs edit access to this site on claude.ai. Ask the owner to give you edit access.</p>') + '</div>' : { overview: aOverview, bookings: aBookings, people: aPeople, tours: () => aItems('tours'), fleet: () => aItems('cars'), packages: aPackages, addons: aAddons, reports: aReports }[S.atab]();
-    return '<div style="background:#fff;border-bottom:1px solid var(--line)"><div class="wrap row" style="min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px"><div style="display:flex;align-items:center;gap:12px"><img loading="lazy" decoding="async" src="' + img('logo') + '" alt="Pals Travel &amp; Leisure" style="height:30px;width:auto"><span class="pill grey">Admin</span></div><div class="row" style="gap:8px"><a class="btn line sm" href="#home">' + ic('eye') + 'View website</a><button class="btn line sm" data-logout>Sign out</button></div></div></div><section class="wrap" style="padding-top:28px"><h1 style="font-size:clamp(28px,4vw,40px)">' + (S.me && S.me.full_name ? 'Hello, ' + esc(String(S.me.full_name).split(' ')[0]) : 'Dashboard') + '</h1><p class="muted" style="margin-top:6px">Bookings, payments, hotel prices and everything on the website. Changes save instantly.</p></section><div class="wrap admin view"><nav class="side" aria-label="Admin">' + tabs.map((t) => '<button data-atab="' + t[0] + '"' + (S.atab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[1]) + t[2] + '<span class="count">' + t[3] + '</span></button>').join('') + '</nav><div class="amain">' + body + '</div></div>';
+    const groups = [['', ['overview']], ['Requests', ['bookings', 'people']], ['Website', ['tours', 'fleet', 'packages', 'addons']], ['Insights', ['reports']]];
+    const tmap = {}; tabs.forEach((t) => { tmap[t[0]] = t; });
+    const nm = (S.me && S.me.full_name) || 'Website admin'; const ini = nm.split(' ').filter(Boolean).map((x) => x[0]).slice(0, 2).join('').toUpperCase();
+    const nav = groups.map((g) => (g[0] ? '<div class="asb-h">' + g[0] + '</div>' : '') + g[1].map((k) => { const t = tmap[k]; return '<button type="button" data-atab="' + k + '"' + (S.atab === k ? ' aria-current="page"' : '') + '><span>' + t[2] + '</span>' + (t[3] !== '' && t[3] != null ? '<span class="count">' + t[3] + '</span>' : '') + '</button>'; }).join('')).join('');
+    const cur = tmap[S.atab] || tabs[0];
+    const hello = S.atab === 'overview' ? '<h1 class="ahello">' + (S.me && S.me.full_name ? 'Hello, ' + esc(String(S.me.full_name).split(' ')[0]) : 'Dashboard') + '</h1><p class="muted ahsub">Bookings, payments, hotel prices and everything on the website. Changes save instantly.</p>' : '<h1 class="ahello">' + esc(cur[2]) + '</h1>';
+    return '<div class="ash' + (S.amenu ? ' open' : '') + '">' +
+      '<aside class="asb" aria-label="Admin menu"><div class="asb-top"><img src="' + img('logo') + '" alt="Pals Travel &amp; Leisure"><button type="button" class="asb-x" data-amenuclose aria-label="Close menu">&times;</button></div>' +
+      '<div class="asb-user"><span class="av">' + esc(ini) + '</span><span><b>' + esc(nm) + '</b><small>Website admin</small></span></div>' +
+      '<nav class="asb-nav">' + nav + '</nav>' +
+      '<div class="asb-foot"><a href="#home">View website</a><button type="button" data-logout>Sign out</button></div></aside>' +
+      '<button type="button" class="asb-bg" data-amenuclose aria-label="Close menu" tabindex="-1"></button>' +
+      '<div class="amn"><header class="atop"><button type="button" class="hamb" data-amenu aria-label="Open menu" aria-expanded="' + (S.amenu ? 'true' : 'false') + '"><span></span><span></span><span></span></button><img class="atop-logo" src="' + img('logo') + '" alt=""><div class="atitle">' + esc(cur[2]) + '</div><a class="btn line sm atop-v" href="#home">' + ic('eye') + '<span>View website</span></a></header>' +
+      '<div class="acontent">' + hello + '<div class="amain">' + body + '</div></div></div></div>';
   }
   function aAddons() {
     const names = Object.keys(ADDON_DEFAULT);
@@ -2971,7 +3032,9 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     if (d.bookPkg) { const [dest, hotel] = d.bookPkg.split('|'); S.drawer = { type: 'request', kind: 'package' }; S.sent = null; render(); const sh = $('#layer .sheet'); if (sh) { const sel = sh.querySelector('select[name="hotel"]'); if (sel) sel.value = dest + ' · ' + hotel; const tr = sh.querySelector('input[name="transport"][value="' + (S.pkgT ? 'With transport' : 'Without transport') + '"]'); if (tr) tr.checked = true; } return; }
     if (d.request) { e.preventDefault(); if (d.request === 'tour') { location.hash = 'safaris'; return; } if (d.request === 'car') { location.hash = 'cars'; return; } S.drawer = { type: 'request', kind: d.request }; S.sent = null; render(); }
     if (d.ckind) { const sx = ($('.kinds') || {}).scrollLeft || 0; S.contactKind = d.ckind; S.sent = null; render(); const kb = $('.kinds'); if (kb) kb.scrollLeft = sx; }
-    if (d.atab) { S.atab = d.atab; render(); }
+    if ('amenu' in d) { S.amenu = !S.amenu; render(); return; }
+    if ('amenuclose' in d) { S.amenu = false; render(); return; }
+    if (d.atab) { const ch = S.atab !== d.atab; S.atab = d.atab; S.amenu = false; render(); if (ch) window.scrollTo(0, 0); }
     if (d.calmove) { const base = S.calMonth || ((S.dash && S.dash.today) || new Date().toISOString().slice(0, 10)).slice(0, 7); const dt = new Date(base + '-01T00:00:00'); dt.setMonth(dt.getMonth() + Number(d.calmove)); S.calMonth = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0'); S.calDay = null; render(); return; }
     if (d.calday) { S.calDay = d.calday; S.calMonth = d.calday.slice(0, 7); render(); return; }
     if (d.bfilter) { S.bfilter = d.bfilter; render(); }
