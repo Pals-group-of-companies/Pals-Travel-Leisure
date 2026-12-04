@@ -104,6 +104,10 @@ If the repo already has files, run `git pull origin main --allow-unrelated-histo
 - **Languages:** English plus Kiswahili, French, Spanish, German, Italian, Portuguese, Chinese, Russian and Arabic. Translations live in `i18n/<lang>.json` and load only when a visitor picks that language (or their browser asks for it). Rebuild them with `tr/build.py`. New safaris added by an admin are machine-translated into all nine languages automatically.
 - **Currency:** prices are set in KES. The site guesses the visitor's currency from their time zone and converts at live rates from open.er-api.com (cached 12 hours), with built-in fallback rates. Visitors can change currency in the language menu.
 - **Package add-ons:** optional extras and their per-person prices are in `data/addons.json` (public site) and editable in Admin > Add-ons & prices (database mode).
-- **Legal pages:** `#legal/privacy`, `#legal/terms`, `#legal/cookies`, `#legal/bookings`, `#legal/accessibility` (also reachable at `/legal/...`). Have a Kenyan advocate review them before relying on them.
+- **Legal pages:** `/legal/privacy`, `/legal/terms`, `/legal/cookies`, `/legal/bookings`, `/legal/accessibility`. Have a Kenyan advocate review them before relying on them.
 - **Cookie consent:** only strictly necessary browser storage is used by default. Google Maps on hotel pages loads only after consent. Fonts are self-hosted in `assets/fonts` (no Google Fonts request).
 - **Clean URLs:** `vercel.json` serves `/safaris`, `/car-hire`, `/stay/<hotel>`, `/legal/<page>` etc. from `index.html`, and sets long cache headers for `assets/`.
+
+## Analytics
+
+Google Analytics loads through the Google tag `GTM-576SDPX3` (GA4 measurement ID `G-CSJK753PK7`) only after a visitor allows analytics in the cookie banner (`pals_consent.analytics`). The cookie policy and privacy policy describe this; update them if the setup changes.
