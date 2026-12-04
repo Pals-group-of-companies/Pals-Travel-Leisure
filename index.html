@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pals Travel &amp; Leisure | Kenya &amp; Tanzania Safaris, Flights, Car Hire, Nairobi</title>
 <meta name="description" content="Tailor-made safaris in Kenya, Tanzania and Uganda, plus hotel bookings, air tickets, car hire, school transport and visa help. A Nairobi travel company since 2010. Request a trip in minutes.">
@@ -2702,7 +2703,7 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
   function renderSuggest() {
     const box = $('#suggest'); if (!box) return;
     const l = SUG_LANG && SUG_LANG !== LANG ? SUG_LANG : null, c = SUG_CUR && SUG_CUR !== CUR ? SUG_CUR : null;
-    if (sugOff || !CONSENT || location.hash.indexOf('admin') !== -1) { box.innerHTML = ''; box.className = ''; return; }
+    if (sugOff || !CONSENT || curRoute() === 'admin2') { box.innerHTML = ''; box.className = ''; return; }
     if (!l && !c) {
       const ln = LANGS.find((x) => x[0] === LANG)[1];
       box.className = 'sug'; box.removeAttribute('dir');
@@ -2832,7 +2833,7 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     $('#layer').innerHTML = S.drawer && S.drawer.type === 'request' ? requestSheet() : '';
     S.pending = false; reveal(); counters(); setMeta(); setTripSchema();
     if (S.stay) { const f = findStay(S.stay); const fm = $('.sbook form'); if (f && fm) { const sel = fm.querySelector('select[name="hotel"]'); if (sel) sel.value = f[0].d + ' · ' + f[1][0]; const trn = fm.querySelector('input[name="transport"][value="' + (S.pkgT ? 'With transport' : 'Without transport') + '"]'); if (trn) trn.checked = true; } }
-    renderConsent(); tr($('#navwrap')); tr($('#app')); tr($('#layer')); tr($('#consent'));
+    fixLinks(); renderConsent(); tr($('#navwrap')); tr($('#app')); tr($('#layer')); tr($('#consent'));
     if (S.goPkg && $('#packages')) { S.goPkg = false; setTimeout(() => { const el = $('#packages'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-pwshow]'); if (!b) return; const inp = b.parentNode.querySelector('input'); const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); });
@@ -2874,14 +2875,21 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
   }
 
   // ---------- routing ----------
+  function curRoute() { if (location.hash === '#admin2') return 'admin2'; return location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/^index$/, ''); }
+  function isRouteHash(h) { h = String(h); const f = h.split('/')[0]; return h === '' ? false : (h === 'home' || h === 'top' || h === 'plan' || h === 'diaspora' || !!VIEWS[f] && f !== 'admin2' || !!PATHMAP[f] || f === 'stay' || f === 'legal'); }
+  function pathFor(h) { h = String(h).replace(/^[#/]+/, ''); return (h === 'home' || h === 'top' || h === '') ? '/' : '/' + h; }
+  function go(h) { if (h === 'admin2') { location.hash = 'admin2'; return; } const u = pathFor(h); if (location.pathname + location.hash === u) { route(); return; } try { history.pushState(null, '', u); } catch (e) { location.href = u; return; } route(); }
+  function fixLinks() { document.querySelectorAll('a[href^="#"]').forEach((a) => { const h = a.getAttribute('href').slice(1); if (isRouteHash(h)) a.setAttribute('href', pathFor(h)); }); }
+  document.addEventListener('click', (e) => { if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const a = e.target.closest && e.target.closest('a[href^="#"], a[href^="/"]'); if (!a || a.target === '_blank') return; const raw = a.getAttribute('href'); if (raw.charAt(0) === '#') { const h = raw.slice(1); if (isRouteHash(h)) { e.preventDefault(); go(h); } else if (h && h !== 'admin2') { e.preventDefault(); const el = document.getElementById(h); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; } const q = raw.replace(/^\/+/, '').replace(/[?#].*$/, '').replace(/\/$/, ''); if (raw.charAt(1) !== '/' && (q === '' || isRouteHash(q))) { e.preventDefault(); go(q === '' ? 'home' : q); } });
   function route() {
-    let h = location.hash.replace('#', ''); if (h === 'plan') { h = 'contact'; S.contactKind = 'plan'; } if (h === 'diaspora') h = 'careers'; S.stay = null; S.stayImg = null; if (h.indexOf('stay/') === 0) { S.stay = h.slice(5); h = 'safaris'; } S.legal = null; if (h.indexOf('legal/') === 0) { S.legal = h.slice(6); h = 'legal'; } if (PATHMAP[h]) h = PATHMAP[h]; S.view = VIEWS[h] ? h : (h && h !== 'home' && h !== 'top' ? 'notfound' : 'home'); S.sub = S.pendingSub || null; S.pendingSub = null; S.drawer = null; S.sent = null;
+    let h = curRoute(); if (h === 'plan') { h = 'contact'; S.contactKind = 'plan'; } if (h === 'diaspora') h = 'careers'; S.stay = null; S.stayImg = null; if (h.indexOf('stay/') === 0) { S.stay = h.slice(5); h = 'safaris'; } S.legal = null; if (h.indexOf('legal/') === 0) { S.legal = h.slice(6); h = 'legal'; } if (PATHMAP[h]) h = PATHMAP[h]; S.view = VIEWS[h] ? h : (h && h !== 'home' && h !== 'top' ? 'notfound' : 'home'); S.sub = S.pendingSub || null; S.pendingSub = null; S.drawer = null; S.sent = null;
     $('#mpanel').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
     render(); window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
   (function watchErrors() { let n = 0; const send = (msg) => { if (!FRAPPE || n >= 5) return; n++; try { fetch(FRAPPE_URL.replace(/\/$/, '') + '/api/method/pals_website.api.log_client_error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: String(msg).slice(0, 500), page: location.pathname + location.hash }) }).catch(() => {}); } catch (e) {} }; window.addEventListener('error', (e) => send((e.message || 'error') + ' @ ' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0))); window.addEventListener('unhandledrejection', (e) => send('promise: ' + ((e.reason && (e.reason.message || e.reason)) || 'rejected'))); })();
-  (function pathEntry() { const pth = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, ''); if (pth && pth !== 'index' && !location.hash && !/^_|^assets/.test(pth)) { try { history.replaceState(null, '', '/#' + pth); } catch (e) { location.hash = pth; } } })();
+  (function legacyHash() { const h = location.hash.replace('#', ''); if (h && h !== 'admin2' && isRouteHash(h)) { try { history.replaceState(null, '', pathFor(h)); } catch (e) {} } })();
   window.addEventListener('scroll', () => { $('#navwrap').classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
 
   // ---------- writes ----------
@@ -2975,7 +2983,7 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
   document.addEventListener('submit', (e) => {
     if (e.target.id !== 'planner') return; e.preventDefault();
     const k = $('#pwhat').value, when = $('#pwhen').value, pax = $('#ppax').value;
-    if (k === 'tour') { location.hash = 'safaris'; return; }
+    if (k === 'tour') { go('safaris'); return; }
     S.drawer = { type: 'request', kind: k }; S.sent = null; render();
     const sh = $('#layer .sheet'); if (!sh) return;
     if (when) { const d = sh.querySelector('input[type="date"]'); if (d) d.value = when; }
@@ -3017,10 +3025,10 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     if ('loadmap' in d) { saveConsent({ maps: true }); return; }
     if (el.id === 'burger') { const p = $('#mpanel'); p.classList.toggle('open'); el.setAttribute('aria-expanded', p.classList.contains('open')); el.setAttribute('aria-label', p.classList.contains('open') ? 'Close menu' : 'Open menu'); el.innerHTML = ic(p.classList.contains('open') ? 'x' : 'menu', 2); return; }
     if (d.step) { const inp = el.parentElement.querySelector('input'); const min = Number(inp.min || 0); inp.value = Math.max(min, (Number(inp.value) || 0) + Number(d.step)); inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
-    if ('logout' in d) { if (FRAPPE) { try { await fx('logout'); } catch (er) {} setMe(null); } location.hash = 'home'; return; }
+    if ('logout' in d) { if (FRAPPE) { try { await fx('logout'); } catch (er) {} setMe(null); } go('home'); return; }
     if ('import' in d && FRAPPE && S.canEdit) { el.disabled = true; toast('Importing…'); try { const [t, v] = await jsonData(); await fx('pals_website.api.import_items', { tours: t, vehicles: v }); toast('Imported'); await loadServer(); } catch (er) { el.disabled = false; toast(er.server || 'Import failed'); } return; }
     if (d.filter) { S.filter = d.filter; render(); }
-    if (d.tour) { if (S.view === 'safaris') { S.sub = d.tour; S.sent = null; render(); window.scrollTo(0, 0); } else { S.pendingSub = d.tour; location.hash = 'safaris'; } }
+    if (d.tour) { if (S.view === 'safaris') { S.sub = d.tour; S.sent = null; render(); window.scrollTo(0, 0); } else { S.pendingSub = d.tour; go('safaris'); } }
     if (d.car) { S.sub = d.car; S.sent = null; render(); window.scrollTo(0, 0); }
     if ('back' in d) { S.sub = null; render(); }
     if ('again' in d) { S.sent = null; render(); }
@@ -3028,9 +3036,9 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
     if (d.stayimg) { S.stayImg = d.stayimg; render(); return; }
     if (d.pkg) { S.pkg = d.pkg; render(); return; }
     if (d.pkgt) { const y = window.scrollY; S.pkgT = d.pkgt === '1'; render(); window.scrollTo(0, y); return; }
-    if (d.pkgdest) { S.pkg = d.pkgdest; S.goPkg = true; if (location.hash === '#safaris') { render(); } else location.hash = 'safaris'; return; }
+    if (d.pkgdest) { S.pkg = d.pkgdest; S.goPkg = true; if (curRoute() === 'safaris') { render(); } else go('safaris'); return; }
     if (d.bookPkg) { const [dest, hotel] = d.bookPkg.split('|'); S.drawer = { type: 'request', kind: 'package' }; S.sent = null; render(); const sh = $('#layer .sheet'); if (sh) { const sel = sh.querySelector('select[name="hotel"]'); if (sel) sel.value = dest + ' · ' + hotel; const tr = sh.querySelector('input[name="transport"][value="' + (S.pkgT ? 'With transport' : 'Without transport') + '"]'); if (tr) tr.checked = true; } return; }
-    if (d.request) { e.preventDefault(); if (d.request === 'tour') { location.hash = 'safaris'; return; } if (d.request === 'car') { location.hash = 'cars'; return; } S.drawer = { type: 'request', kind: d.request }; S.sent = null; render(); }
+    if (d.request) { e.preventDefault(); if (d.request === 'tour') { go('safaris'); return; } if (d.request === 'car') { go('cars'); return; } S.drawer = { type: 'request', kind: d.request }; S.sent = null; render(); }
     if (d.ckind) { const sx = ($('.kinds') || {}).scrollLeft || 0; S.contactKind = d.ckind; S.sent = null; render(); const kb = $('.kinds'); if (kb) kb.scrollLeft = sx; }
     if ('amenu' in d) { S.amenu = !S.amenu; render(); return; }
     if ('amenuclose' in d) { S.amenu = false; render(); return; }
