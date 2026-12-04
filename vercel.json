@@ -23,15 +23,15 @@
     },
     {
       "source": "/(safaris|car-hire|cars|services|business|school-transport|school|careers|about|contact|plan|diaspora|holiday-packages|packages|home)",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/stay/:slug*",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/legal/:slug*",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ],
   "headers": [
