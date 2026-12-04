@@ -22,7 +22,15 @@
       "destination": "https://palsgroup.frappe.cloud/files/:path*"
     },
     {
-      "source": "/((?!api/|assets/|data/|i18n/|admin2|llms\\.txt|robots\\.txt|sitemap\\.xml|favicon).*)",
+      "source": "/(safaris|car-hire|cars|services|business|school-transport|school|careers|about|contact|plan|diaspora|holiday-packages|packages|home)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/stay/:slug*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/legal/:slug*",
       "destination": "/index.html"
     }
   ],
