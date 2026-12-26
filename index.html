@@ -2013,7 +2013,8 @@ trash:'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 
   // Hero picture board: our own safari cruisers, places we take people, and the school vans we run.
   const photoPill = (keys, label, cls) => '<span class="ppill' + (cls ? ' ' + cls : '') + '" role="img" aria-label="' + esc(T(label)) + '">' + keys.map((k) => '<img src="' + img(k) + '" alt="" decoding="async" loading="lazy">').join('') + '</span>';
   function heroH1() {
-    const pill = photoPill(['heroCoast', 'heroLake', 'heroMara'], 'Beach, safari and lake holidays', 'pp3');
+    // Decorative here: hidden from screen readers so the headline reads as one clean sentence.
+    const pill = photoPill(['heroCoast', 'heroLake', 'heroMara'], 'Beach, safari and lake holidays', 'pp3').replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"');
     const l1 = T('Go anywhere.'), w = T('We’ll handle the rest.').split(' ');
     // Longest word decides the largest safe size, so long words (e.g. Kiswahili) never run off the screen.
     const L = Math.max(8, ...(l1 + ' ' + w.join(' ')).split(/\s+/).map((x) => x.length));
